@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自己理解シート｜守山ダイハツ販売株式会社</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a2744;
+  --navy-light: #2a3d6e;
+  --gold: #b8903a;
+  --gold-light: #d4a84b;
+  --gold-pale: #f7f0e0;
+  --cream: #faf8f3;
+  --warm-white: #fffef9;
+  --text-dark: #1a1a1a;
+  --text-mid: #4a4a4a;
+  --text-light: #888;
+  --border: #e0d8c8;
+  --shadow: rgba(26,39,68,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  min-height: 100vh;
+  line-height: 1.7;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  body { background: white; font-size: 11pt; }
+  #app { max-width: 100%; padding: 0; }
+  .result-card { break-inside: avoid; }
+}
+
+/* Staff panel */
+.staff-panel-wrap {
+  border: 2px solid var(--navy); margin-bottom: 20px;
+}
+.staff-panel-header {
+  background: var(--navy); color: white;
+  padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px; font-weight: 700; letter-spacing: .06em;
+}
+.staff-toggle-btn {
+  background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
+  color: white; font-size: 11px; font-weight: 700;
+  padding: 5px 14px; cursor: pointer; letter-spacing: .05em;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: background .2s;
+}
+.staff-toggle-btn:hover { background: rgba(255,255,255,.25); }
+
+.staff-panel-note {
+  background: var(--gold-pale); border-bottom: 1px solid var(--border);
+  padding: 12px 20px; font-size: 12px; color: var(--text-mid);
+}
+.staff-panel-body { padding: 4px 0; }
+
+.staff-axis-block {
+  border-bottom: 1px solid var(--border);
+  padding: 20px 20px 18px;
+}
+.staff-axis-block:last-child { border-bottom: none; }
+
+.staff-axis-header {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.staff-axis-icon { font-size: 18px; }
+.staff-axis-name { font-size: 14px; font-weight: 700; color: var(--navy); }
+.staff-axis-sub { font-size: 11px; color: var(--text-light); }
+.staff-lv-badge {
+  font-size: 11px; font-weight: 700; padding: 4px 10px;
+  border-radius: 2px; margin-left: auto;
+}
+
+.staff-section-label {
+  font-size: 11px; font-weight: 700; color: var(--navy);
+  letter-spacing: .06em; margin-bottom: 8px; margin-top: 12px;
+  text-transform: uppercase;
+}
+.staff-q-list {
+  margin: 0 0 4px 0; padding-left: 18px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.staff-q-list li { font-size: 12.5px; color: var(--text-mid); line-height: 1.7; }
+.staff-text { font-size: 12.5px; color: var(--text-mid); line-height: 1.8; }
+
+/* Print: staff report */
+.print-staff-wrap { display: none; }
+.print-staff-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 16px; font-weight: 700; color: var(--navy);
+  border-bottom: 2px solid var(--navy); padding-bottom: 8px; margin-bottom: 20px;
+}
+
+#app { max-width: 760px; margin: 0 auto; padding: 0 16px 80px; }
+
+/* HEADER */
+.site-header {
+  background: var(--navy);
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.header-logo {
+  width: 34px; height: 34px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Shippori Mincho', serif;
+  color: white; font-size: 15px; font-weight: 700;
+  flex-shrink: 0;
+}
+
+.header-text h1 { color: white; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; }
+.header-text p { color: rgba(255,255,255,0.55); font-size: 10px; letter-spacing: 0.05em; }
+
+.progress-bar-wrap { background: var(--navy-light); height: 4px; }
+.progress-bar-inner { height: 4px; background: var(--gold); transition: width 0.5s cubic-bezier(0.4,0,0.2,1); }
+
+/* SCREENS */
+.screen { display: none; }
+.screen.active { display: block; animation: fadeUp 0.4s ease both; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+/* ===== INTRO ===== */
+.intro-hero {
+  background: var(--navy);
+  padding: 48px 40px;
+  margin-bottom: 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.intro-hero::before {
+  content: '採用';
+  position: absolute; right: -16px; bottom: -28px;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 130px; color: rgba(255,255,255,0.03);
+  pointer-events: none;
+}
+.intro-hero h2 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 26px; color: white; font-weight: 700;
+  letter-spacing: 0.1em; margin-bottom: 10px;
+}
+.intro-hero .gold-bar { width: 44px; height: 2px; background: var(--gold); margin: 18px auto; }
+.intro-hero p { color: rgba(255,255,255,0.65); font-size: 13px; line-height: 2; }
+
+.intro-note {
+  background: var(--gold-pale);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.9;
+}
+
+.intro-info {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 26px 28px;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 15px; font-weight: 600; color: var(--navy);
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--navy);
+  padding-bottom: 8px; margin-bottom: 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title::before {
+  content: ''; display: inline-block;
+  width: 4px; height: 16px; background: var(--gold);
+}
+
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block; font-size: 11px; font-weight: 700;
+  color: var(--navy); letter-spacing: 0.07em; margin-bottom: 7px; text-transform: uppercase;
+}
+.form-group input, .form-group select {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 14px; color: var(--text-dark);
+  background: var(--warm-white); outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--navy); }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+@media (max-width: 480px) { .form-grid { grid-template-columns: 1fr; } }
+
+.info-chips {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: 14px;
+}
+.chip {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--gold-pale); border: 1px solid var(--border);
+  padding: 7px 14px; font-size: 12px; color: var(--text-mid);
+}
+.chip strong { color: var(--navy); font-size: 11px; }
+
+/* ===== QUESTION ===== */
+.q-meta {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 18px;
+}
+.q-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--gold);
+}
+.q-tag::before { content:''; display:inline-block; width:14px; height:1.5px; background:var(--gold); }
+.q-count { font-size: 11px; color: var(--text-light); }
+
+.q-card {
+  background: white; border: 1px solid var(--border);
+  padding: 34px 32px 28px; margin-bottom: 22px;
+  position: relative;
+}
+.q-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; width: 4px; height: 100%;
+  background: var(--gold);
+}
+
+.q-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 17px; font-weight: 400; color: var(--text-dark);
+  line-height: 1.85; margin-bottom: 26px;
+}
+
+.scale-hint {
+  display: flex; justify-content: space-between;
+  font-size: 10px; color: var(--text-light);
+  letter-spacing: 0.05em; margin-bottom: 12px;
+}
+
+.options-list { display: flex; flex-direction: column; gap: 9px; }
+
+.opt-btn {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 16px; border: 1.5px solid var(--border);
+  background: var(--cream); cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13.5px; color: var(--text-mid);
+  text-align: left; transition: all 0.15s; width: 100%;
+  line-height: 1.5;
+}
+.opt-btn:hover { border-color: var(--navy); background: white; color: var(--text-dark); }
+.opt-btn.selected { border-color: var(--navy); background: var(--navy); color: white; }
+
+.opt-num {
+  width: 24px; height: 24px; border: 1.5px solid currentColor;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0; opacity: 0.6;
+}
+.opt-btn.selected .opt-num { background: var(--gold); border-color: var(--gold); opacity: 1; }
+
+.btn-group { display: flex; gap: 10px; justify-content: space-between; margin-top: 6px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 13px 28px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
+  cursor: pointer; border: none; transition: all 0.2s;
+}
+.btn-primary { background: var(--navy); color: white; }
+.btn-primary:hover { background: var(--navy-light); transform: translateY(-1px); box-shadow: 0 4px 14px var(--shadow); }
+.btn-primary:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-ghost { background: transparent; color: var(--text-mid); border: 1.5px solid var(--border); }
+.btn-ghost:hover { border-color: var(--navy); color: var(--navy); }
+.btn-gold { background: var(--gold); color: white; }
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(184,144,58,0.3); }
+
+/* ===== RESULT ===== */
+.result-hero {
+  background: var(--navy); padding: 40px 36px;
+  text-align: center; margin-bottom: 26px;
+}
+.result-hero .r-name { color: var(--gold-light); font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.result-hero h2 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px; color: white; margin-bottom: 4px;
+}
+.result-hero .r-meta { color: rgba(255,255,255,0.5); font-size: 11px; letter-spacing: 0.06em; }
+
+.overall-band {
+  background: var(--navy); padding: 28px 28px;
+  text-align: center;
+  margin-bottom: 26px;
+}
+.overall-lbl { color: rgba(255,255,255,0.6); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+.overall-num {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 48px; color: var(--gold-light); font-weight: 700; line-height: 1;
+}
+.overall-max { font-size: 16px; color: rgba(255,255,255,0.35); vertical-align: super; }
+.overall-verdict { font-size: 24px; font-weight: 700; color: white; padding: 10px 22px; background: rgba(255,255,255,0.1); border: 1.5px solid rgba(255,255,255,0.2); }
+
+.sec-wrap { margin-bottom: 28px; }
+.cat-badge {
+  display: inline-block; font-size: 9px; font-weight: 700;
+  letter-spacing: 0.1em; padding: 3px 8px;
+  background: var(--navy); color: white; text-transform: uppercase; margin-bottom: 6px;
+}
+
+.axis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+@media (max-width: 480px) { .axis-grid { grid-template-columns: 1fr; } }
+
+.axis-card {
+  background: white; border: 1px solid var(--border);
+  padding: 18px 18px 14px; position: relative; overflow: hidden;
+}
+.axis-card::after {
+  content: attr(data-icon); position: absolute;
+  right: 10px; bottom: 6px; font-size: 30px; opacity: 0.07;
+}
+.ax-name { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 3px; text-transform: uppercase; }
+.ax-label { font-family: 'Noto Serif JP', serif; font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+.ax-bar-wrap { height: 5px; background: var(--border); border-radius: 3px; margin-bottom: 7px; overflow: hidden; }
+.ax-bar { height: 5px; border-radius: 3px; background: var(--gold); transition: width 1s cubic-bezier(0.4,0,0.2,1); }
+.ax-score-row { display: flex; justify-content: space-between; align-items: center; }
+.ax-score { font-size: 20px; font-weight: 700; color: var(--navy); }
+.ax-max { font-size: 10px; color: var(--text-light); }
+.ax-lv { font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 2px; }
+.lv-h { background: #e8f4e8; color: #2d7a2d; }
+.lv-m { background: #fff7e0; color: #a07000; }
+.lv-l { background: #fde8e8; color: #b03030; }
+
+.radar-wrap { background: white; border: 1px solid var(--border); padding: 22px; margin-bottom: 26px; display: flex; justify-content: center; }
+canvas#radarChart { max-width: 320px; max-height: 320px; }
+
+.comment-block {
+  background: white; border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  padding: 18px 22px; margin-bottom: 12px;
+}
+.comment-block h4 { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 7px; text-transform: uppercase; }
+.comment-block p { font-size: 13px; color: var(--text-mid); line-height: 1.8; }
+
+.staff-memo-wrap {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 4px;
+}
+.staff-memo-input {
+  width: 100%; min-height: 90px;
+  border: 1.5px solid var(--border);
+  padding: 10px 12px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13px; resize: vertical;
+  color: var(--text); background: var(--cream); outline: none;
+  transition: border-color .2s;
+}
+.staff-memo-input:focus { border-color: var(--navy); }
+
+/* Staff summary band */
+.staff-summary-band {
+  background: var(--navy);
+  padding: 24px 20px;
+  margin-bottom: 4px;
+}
+.staff-summary-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.staff-summary-block { text-align: center; }
+.staff-summary-lbl {
+  font-size: 10px; letter-spacing: .1em;
+  color: rgba(255,255,255,.55); text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.staff-summary-score {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 44px; font-weight: 700;
+  color: var(--gold-light); line-height: 1;
+}
+.staff-summary-max { font-size: 16px; color: rgba(255,255,255,.35); vertical-align: super; }
+.staff-summary-pct { font-size: 12px; color: rgba(255,255,255,.4); margin-top: 4px; }
+.staff-summary-divider {
+  width: 1px; height: 60px;
+  background: rgba(255,255,255,.15);
+}
+.staff-verdict {
+  font-size: 22px; font-weight: 700;
+  padding: 10px 24px; border-radius: 2px;
+  letter-spacing: .06em;
+}
+.staff-summary-scale { text-align: left; }
+.staff-scale-row {
+  font-size: 11px; font-weight: 700;
+  padding: 3px 0; letter-spacing: .04em;
+  background: rgba(255,255,255,.08);
+  padding: 4px 10px; margin-bottom: 3px;
+  border-radius: 2px;
+}
+
+/* Reliability check */
+.staff-reliability {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 20px;
+}
+.staff-rel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+}
+.staff-rel-title { font-size: 13px; font-weight: 700; color: var(--navy); }
+.staff-rel-badge {
+  font-size: 11px; font-weight: 700;
+  padding: 4px 10px; border-radius: 2px;
+}
+.staff-rel-note { font-size: 12.5px; color: var(--text-mid); line-height: 1.8; }
+
+/* Relative evaluation */
+.staff-relative {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0 4px;
+}
+.staff-rel-rank { display: flex; flex-direction: column; gap: 6px; }
+.staff-rel-item {
+  display: grid;
+  grid-template-columns: 24px 1.4fr 2fr auto auto auto;
+  align-items: center; gap: 8px;
+  font-size: 12px;
+}
+.staff-rel-rank-num {
+  width: 20px; height: 20px;
+  background: var(--navy); color: white;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700;
+}
+.staff-rel-axis { font-weight: 700; color: var(--navy); white-space: nowrap; font-size: 11.5px; }
+.staff-rel-bar-wrap { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.staff-rel-bar { height: 6px; border-radius: 3px; }
+.staff-rel-score { font-size: 11px; color: var(--text-mid); white-space: nowrap; }
+.staff-rel-diff { font-size: 11px; font-weight: 700; white-space: nowrap; min-width: 36px; text-align: right; }
+.staff-rel-tag { font-size: 10px; font-weight: 700; white-space: nowrap; min-width: 28px; }
+
+@media (max-width: 520px) {
+  .staff-rel-item { grid-template-columns: 20px 1fr auto auto; }
+  .staff-rel-bar-wrap { display: none; }
+}
+.staff-pw-gate {
+  background: var(--gold-pale);
+  border-top: 1px solid var(--border);
+  padding: 28px 20px;
+}
+.staff-pw-inner { max-width: 340px; margin: 0 auto; text-align: center; }
+.staff-pw-label {
+  font-size: 13px; font-weight: 700; color: var(--navy);
+  margin-bottom: 16px; letter-spacing: .04em;
+}
+.staff-pw-row { display: flex; gap: 8px; }
+.staff-pw-input {
+  flex: 1; padding: 11px 13px;
+  border: 1.5px solid var(--border);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 14px; color: var(--text);
+  background: white; outline: none;
+  transition: border-color .2s;
+}
+.staff-pw-input:focus { border-color: var(--navy); }
+.staff-pw-btn {
+  padding: 11px 20px;
+  background: var(--navy); color: white;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13px; font-weight: 700;
+  border: none; cursor: pointer;
+  transition: background .2s;
+}
+.staff-pw-btn:hover { background: var(--navy-light); }
+.staff-pw-error {
+  margin-top: 10px; font-size: 12px;
+  color: #b03030; font-weight: 700;
+}
+
+.btn-submit {
+  background: #1a5c2a;
+  color: white;
+  font-size: 14px;
+  padding: 16px;
+  letter-spacing: .06em;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: all .2s;
+}
+.btn-submit:hover { background: #22742f; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(26,92,42,.25); }
+.btn-submit:disabled { background: #aaa; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-copy { background: #555; color: white; }
+.btn-copy:hover { background: #666; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+</style>
+</head>
+<body>
+
+<header class="site-header no-print">
+  <div class="header-logo">採</div>
+  <div class="header-text">
+    <h1>守山ダイハツ販売株式会社</h1>
+    <p>採用 自己理解シート</p>
+  </div>
+</header>
+<div class="progress-bar-wrap no-print">
+  <div class="progress-bar-inner" id="progressBar" style="width:0%"></div>
+</div>
+
+<div id="app">
+
+  <!-- INTRO -->
+  <div class="screen active" id="screen-intro">
+    <div class="intro-hero">
+      <h2>自己理解シート</h2>
+      <div class="gold-bar"></div>
+      <p>このアンケートは、あなたの考え方・行動スタイル・<br>大切にしていることを知るためのものです。<br><br>正解・不正解はありません。<br>普段の自分をイメージしながら、<br>素直に答えてみてください。</p>
+    </div>
+
+    <div class="intro-note">
+      📋　回答内容は選考の参考資料として使用します。面接でも、このアンケートをもとにお話を聞かせていただくことがあります。
+    </div>
+
+    <div class="intro-info">
+      <div class="section-title">基本情報の入力</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>お名前</label>
+          <input type="text" id="inputName" placeholder="例：山田 太郎">
+        </div>
+        <div class="form-group">
+          <label>応募区分</label>
+          <select id="inputType">
+            <option value="">選択してください</option>
+            <option value="高校生（新卒）">高校生（新卒）</option>
+            <option value="既卒・第二新卒">既卒・第二新卒</option>
+            <option value="中途">中途</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>本日の日付</label>
+          <input type="date" id="inputDate">
+        </div>
+      </div>
+
+      <div class="info-chips">
+        <div class="chip"><strong>設問数</strong>全43問</div>
+        <div class="chip"><strong>所要時間</strong>12〜15分程度</div>
+        <div class="chip"><strong>採点</strong>自動で結果を表示</div>
+        <div class="chip"><strong>印刷</strong>結果画面から可能</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;">
+      <button class="btn btn-primary" onclick="startAssessment()" style="width:100%;max-width:320px;padding:17px;">
+        アンケートを開始する →
+      </button>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div class="screen" id="screen-question">
+    <div class="q-meta">
+      <span class="q-tag" id="qTag">　</span>
+      <span class="q-count" id="qCount">1 / 30</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-text" id="qText"></div>
+      <div class="scale-hint">
+        <span>← 全くそう思わない</span>
+        <span>とてもそう思う →</span>
+      </div>
+      <div class="options-list" id="optsList"></div>
+    </div>
+
+    <div class="btn-group no-print">
+      <button class="btn btn-ghost" onclick="prevQ()">← 前の問へ</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQ()" disabled>次の問へ →</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="screen-result">
+    <div class="result-hero">
+      <div class="r-name" id="rName"></div>
+      <h2>自己理解シート　結果レポート</h2>
+      <div class="r-meta" id="rMeta"></div>
+    </div>
+
+    <div class="overall-band" id="overallBand">
+      <div>
+        <div class="overall-lbl">総合スコア</div>
+        <div class="overall-num" id="overallNum">0<span class="overall-max">/200</span></div>
+        <div style="color:rgba(255,255,255,0.4);font-size:11px;margin-top:3px;" id="overallPct"></div>
+      </div>
+    </div>
+
+    <div class="sec-wrap">
+      <div class="section-title">軸別バランス</div>
+      <div class="radar-wrap">
+        <canvas id="radarChart" width="320" height="320"></canvas>
+      </div>
+    </div>
+
+    <div class="sec-wrap">
+      <div class="cat-badge">価値観・動機</div>
+      <div class="section-title">価値観と働く動機</div>
+      <div class="axis-grid" id="gridValues"></div>
+    </div>
+
+    <div class="sec-wrap">
+      <div class="cat-badge">行動特性</div>
+      <div class="section-title">行動・思考スタイル</div>
+      <div class="axis-grid" id="gridBehavior"></div>
+    </div>
+
+    <div class="sec-wrap">
+      <div class="section-title">あなたの強みと特徴</div>
+      <div id="commentsList"></div>
+    </div>
+
+    <!-- スタッフパネル（応募者には見えない印刷用エリア） -->
+    <div class="staff-panel-wrap no-print" id="staffPanelWrap">
+      <div class="staff-panel-header">
+        <span>🔒 スタッフ専用　8軸詳細レポート</span>
+        <button class="staff-toggle-btn" onclick="toggleStaffPanel()">▼ 開く</button>
+      </div>
+      <div class="staff-pw-gate" id="staffPwGate" style="display:none;">
+        <div class="staff-pw-inner">
+          <div class="staff-pw-label">🔑 スタッフ専用パスワードを入力してください</div>
+          <div class="staff-pw-row">
+            <input type="password" id="staffPwInput" class="staff-pw-input" placeholder="パスワード" onkeydown="if(event.key==='Enter')checkPassword()">
+            <button class="staff-pw-btn" onclick="checkPassword()">確認</button>
+          </div>
+          <div class="staff-pw-error" id="staffPwError" style="display:none;">パスワードが違います</div>
+        </div>
+      </div>
+      <div class="staff-panel-body" id="staffPanelBody" style="display:none;">
+        <div class="staff-panel-note">このセクションはスタッフ専用です。印刷時は「スタッフレポートを印刷」ボタンをご利用ください。</div>
+        <div id="staffPanel"></div>
+        <div class="staff-memo-wrap">
+          <div class="staff-section-label" style="padding:0 20px;">📝 スタッフメモ</div>
+          <div style="padding:8px 20px 20px;">
+            <textarea class="staff-memo-input" placeholder="面接で確認したいポイント、気になった特性・印象などを記録してください…"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- スタッフレポート印刷専用（通常は非表示） -->
+    <div class="print-staff-wrap print-only" id="printStaffWrap" style="display:none;">
+      <div class="print-staff-title">スタッフ専用レポート　／　守山ダイハツ販売株式会社</div>
+      <div id="staffPanelPrint"></div>
+    </div>
+
+    <div class="btn-group no-print" style="justify-content:center;gap:14px;flex-wrap:wrap;">
+      <button class="btn btn-ghost" onclick="resetAll()">← 最初からやり直す</button>
+      <button class="btn btn-gold" onclick="printApplicant()">🖨 結果を印刷（応募者用）</button>
+      <button class="btn btn-navy" onclick="printStaff()">🖨 スタッフレポートを印刷</button>
+      <button class="btn btn-copy" onclick="copyResult()">📋 結果をコピー</button>
+    </div>
+    <div id="copyMsg" class="no-print" style="display:none;text-align:center;padding:10px;font-size:12px;color:#1a5c2a;background:#d4edda;border:1px solid #b8d8b8;margin-top:10px;">
+      ✅ 結果をコピーしました。メモ帳やメールに貼り付けて保存できます。
+    </div>
+
+    <div class="r-footer">
+      守山ダイハツ販売株式会社｜採用 自己理解シート｜本結果は採用判断の参考資料です
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+// ===== AXES (示道塾用語なし) =====
+const AXES = [
+  { id:'PU', label:'目的意識',    sub:'働く意味・目的の自覚',   icon:'🎯', cat:'values',   max:25 },
+  { id:'CO', label:'他者貢献',    sub:'誰かの役に立つ喜び',     icon:'🤝', cat:'values',   max:25 },
+  { id:'EM', label:'誠実さ',      sub:'約束・継続・丁寧さ',     icon:'🔒', cat:'values',   max:25 },
+  { id:'RS', label:'回復力',      sub:'困難からの立て直し力',   icon:'🌱', cat:'values',   max:25 },
+  { id:'SE', label:'責任感',      sub:'最後までやり遂げる力',   icon:'📋', cat:'behavior', max:25 },
+  { id:'CM', label:'コミュニケーション力', sub:'人と関わる積極性', icon:'💬', cat:'behavior', max:25 },
+  { id:'TW', label:'チームワーク', sub:'協調・配慮・柔軟性',    icon:'🧩', cat:'behavior', max:25 },
+  { id:'GR', label:'成長意欲',    sub:'学ぶ姿勢・変化への適応', icon:'🚀', cat:'behavior', max:25 },
+];
+
+const QUESTIONS = [
+  // ── ブロック1 ──
+  { text:'「将来どんな仕事をしたいか」について、自分なりのイメージがある。', textA:'「これからどんな仕事をしていきたいか」について、自分なりのイメージがある。', axis:'PU' },
+  { text:'自分だけが得をするより、関わる人みんながうれしくなる方法を考えたい。', textA:'自分だけが得をするより、関わる人みんながうれしくなる方法を考えたい。', axis:'CO' },
+  { text:'面倒くさい作業でも、手を抜かずきちんとやり終えることができる。', textA:'面倒な作業でも、手を抜かずきちんとやり終えることができる。', axis:'EM' },
+  { text:'テストや試合で失敗しても、落ち込みすぎずに「次はどうしよう」と考えられる。', textA:'仕事で失敗しても、落ち込みすぎずに「次はどうしよう」と考えられる。', axis:'RS' },
+  { text:'係や委員など、任された仕事は最後まで責任を持ってやり遂げる。', textA:'任された仕事は、最後まで責任を持ってやり遂げる。', axis:'SE' },
+  { text:'初めて会う人とも、自分から話しかけることができる。', textA:'初めて会う人とも、自分から話しかけることができる。', axis:'CM' },
+
+  // ── ブロック2 ──
+  { text:'グループ活動では、自分の意見よりもチームとしての結論を大切にできる。', textA:'チームで動くときは、自分の意見よりもチームとしての結論を大切にできる。', axis:'TW' },
+  { text:'知らないことを学んだり、新しいスキルを身につけることが楽しい。', textA:'知らないことを学んだり、新しいスキルを身につけることが楽しい。', axis:'GR' },
+  { text:'これまでに一度も、嘘をついたことがない。', textA:'これまでに一度も、嘘をついたことがない。', lie:true },
+  { text:'働く目的は「お金を稼ぐこと」だけではないと思う。', textA:'働く目的は「お金を稼ぐこと」だけではないと思う。', axis:'PU' },
+  { text:'友達や家族が困っていたら、自分のことを後回しにしても助けようとする。', textA:'周りの人が困っていたら、自分のことを後回しにしても助けようとする。', axis:'CO' },
+  { text:'一度「やる」と決めたことは、途中でやめずに続けようとする。', textA:'一度「やる」と決めたことは、途中でやめずに続けようとする。', axis:'EM' },
+
+  // ── ブロック3 ──
+  { text:'プレッシャーのかかる場面でも、自分の力を発揮できる方だ。', textA:'プレッシャーのかかる場面でも、自分の力を発揮できる方だ。', axis:'RS' },
+  { text:'何かに取りかかる前に、まず手順や段取りを考えてから始める方だ。', textA:'仕事に取りかかる前に、まず手順や段取りを考えてから始める方だ。', axis:'SE' },
+  { text:'自分の考えや意見を、相手にわかりやすく伝えることが得意だ。', textA:'自分の考えや意見を、相手にわかりやすく伝えることが得意だ。', axis:'CM' },
+  { text:'周りの人が困っていたり、元気がなかったりすることに気づきやすい方だ。', textA:'周りの人が困っていたり、元気がなかったりすることに気づきやすい方だ。', axis:'TW' },
+  { text:'「もっとうまくなるために何が足りないか」を、先生や先輩に聞けるタイプだ。', textA:'「もっとうまくなるために何が足りないか」を、上司や先輩に聞けるタイプだ。', axis:'GR' },
+  { text:'今やっていることが何の役に立つのかを、自分なりに考えるほうだ。', textA:'今やっている仕事が何の役に立つのかを、自分なりに考えるほうだ。', axis:'PU' },
+
+  // ── ブロック4 ──
+  { text:'クラスや部活で、誰かが大変そうなとき、自然と声をかけられる方だ。', textA:'職場で誰かが大変そうなとき、自然と声をかけられる方だ。', axis:'CO' },
+  { text:'やる気が出ないときは、やるべきことを後回しにしてしまうことが多い。', textA:'やる気が出ないときは、やるべきことを後回しにしてしまうことが多い。', axis:'EM', rev:true },
+  { text:'自分には、人よりも優れているところや、得意なことがあると思っている。', textA:'自分には、人よりも優れているところや、得意なことがあると思っている。', axis:'RS' },
+  { text:'提出物や作業は、ミスがないか確認してから出すようにしている。', textA:'書類や作業は、ミスがないか確認してから提出するようにしている。', axis:'SE' },
+  { text:'今までの人生で、誰かに対してイライラしたことは一度もない。', textA:'今までの人生で、誰かに対してイライラしたことは一度もない。', lie:true },
+  { text:'相手の話をよく聞いて、気持ちをくみ取ることが得意だ。', textA:'相手の話をよく聞いて、気持ちをくみ取ることが得意だ。', axis:'CM' },
+
+  // ── ブロック5 ──
+  { text:'友達と意見がぶつかったとき、お互いが納得できる方法を探そうとする。', textA:'人と意見がぶつかったとき、お互いが納得できる方法を探そうとする。', axis:'TW' },
+  { text:'クラス替えや新しい環境の変化は、どちらかというと楽しみな方だ。', textA:'異動や新しい環境の変化は、どちらかというと楽しみな方だ。', axis:'GR' },
+  { text:'特に目標もなく、なんとなく毎日を過ごしてしまうことが多い。', textA:'特に目標もなく、なんとなく毎日を過ごしてしまうことが多い。', axis:'PU', rev:true },
+  { text:'自分と相手、どちらにとっても良い方法を探すのが好きだ。', textA:'自分と相手、どちらにとっても良い方法を探すのが好きだ。', axis:'CO' },
+  { text:'毎日コツコツ続けることが、大きな結果につながると信じている。', textA:'毎日コツコツ続けることが、大きな結果につながると信じている。', axis:'EM' },
+  { text:'イライラしたときでも、感情をおさえて落ち着いて行動できることが多い。', textA:'イライラしたときでも、感情をおさえて落ち着いて行動できることが多い。', axis:'RS' },
+
+  // ── ブロック6 ──
+  { text:'気分が乗らないときでも、やるべきことはきちんとこなせる。', textA:'気分が乗らないときでも、やるべきことはきちんとこなせる。', axis:'SE' },
+  { text:'新しいことや知らない環境に飛び込むとき、不安よりもワクワクする気持ちが大きい。', textA:'新しいことや知らない環境に飛び込むとき、不安よりもワクワクする気持ちが大きい。', axis:'CM' },
+  { text:'自分よりチームがうまくいくことの方が、うれしいと感じる。', textA:'自分よりチームがうまくいくことの方が、うれしいと感じる。', axis:'TW' },
+  { text:'自分から本を読んだり調べたりして、学ぶ機会を作ることがある。', textA:'自分から本を読んだり調べたりして、学ぶ機会を作ることがある。', axis:'GR' },
+  { text:'自分の行動が、誰かの役に立っていると感じると、もっとがんばろうと思える。', textA:'自分の行動が、誰かの役に立っていると感じると、もっとがんばろうと思える。', axis:'PU' },
+  { text:'自分が損をしてまで、他の人を助けようとは思わない方だ。', textA:'自分が損をしてまで、他の人を助けようとは思わない方だ。', axis:'CO', rev:true },
+
+  // ── ブロック7 ──
+  { text:'自分のミスや失敗は、ごまかさずに正直に認められる。', textA:'自分のミスや失敗は、ごまかさずに正直に認められる。', axis:'EM' },
+  { text:'一度落ち込むと、なかなか気持ちを立て直せないことが多い。', textA:'一度落ち込むと、なかなか気持ちを立て直せないことが多い。', axis:'RS', rev:true },
+  { text:'計画を立てずに、その場の思いつきで動いてしまうことが多い。', textA:'計画を立てずに、その場の思いつきで動いてしまうことが多い。', axis:'SE', rev:true },
+  { text:'約束や時間を破ってしまったことは、これまで一度もない。', textA:'約束や時間を破ってしまったことは、これまで一度もない。', lie:true },
+  { text:'知らない人と話すのは苦手で、できれば避けたいと思う。', textA:'知らない人と話すのは苦手で、できれば避けたいと思う。', axis:'CM', rev:true },
+  { text:'グループで動くより、一人で進める方が好きだ。', textA:'チームで動くより、一人で進める方が好きだ。', axis:'TW', rev:true },
+
+  // ── ブロック8 ──
+  { text:'今のままで十分で、無理に成長しようとは思わない方だ。', textA:'今のままで十分で、無理に成長しようとは思わない方だ。', axis:'GR', rev:true },
+];
+
+const SCALE = [
+  { label:'全くそう思わない', value:1 },
+  { label:'あまりそう思わない', value:2 },
+  { label:'どちらともいえない', value:3 },
+  { label:'ややそう思う',     value:4 },
+  { label:'とてもそう思う',   value:5 },
+];
+
+let st = { name:'', type:'', date:'', currentQ:0, answers:{} };
+
+function axisScore(id) {
+  let t = 0;
+  QUESTIONS.forEach((q,i) => {
+    if(q.axis===id) {
+      const raw = st.answers[i]||0;
+      t += q.rev ? (6 - raw) : raw;
+    }
+  });
+  return t;
+}
+
+// ライ・スケール得点（虚偽傾向の判定）
+function lieScore() {
+  let t = 0, count = 0;
+  QUESTIONS.forEach((q,i) => {
+    if(q.lie) { t += (st.answers[i]||0); count++; }
+  });
+  return { score: t, max: count*5, count };
+}
+
+// 信頼性判定（ライスケールが高い＝盛っている可能性）
+function reliabilityCheck() {
+  const ls = lieScore();
+  const p = ls.score / ls.max;
+  if(p >= 0.8) return { level:'低い', color:'#8a2020', bg:'#fde8e8',
+    note:'ライ・スケール（「一度も嘘をついたことがない」等）への「そう思う」が非常に多く、回答を実際よりよく見せようとしている可能性があります。結果は割り引いて解釈し、面接での実際の言動を重視してください。' };
+  if(p >= 0.6) return { level:'やや注意', color:'#7a5a00', bg:'#fff3cd',
+    note:'ライ・スケールへの肯定がやや多めです。多少よく見せようとする傾向があるかもしれません。面接で具体的なエピソードを確認しましょう。' };
+  return { level:'良好', color:'#1a5c2a', bg:'#d4edda',
+    note:'回答の信頼性は良好です。素直に回答していると考えられ、結果はそのまま参考にできます。' };
+}
+
+// 応募者向けラベル
+function levelTag(score, max) {
+  const p = score/max;
+  if(p>=0.8) return { label:'✨ 強み', cls:'lv-h' };
+  if(p>=0.6) return { label:'🌱 標準', cls:'lv-m' };
+  return { label:'💬 伸びしろ', cls:'lv-l' };
+}
+// スタッフ向けラベル
+function levelTagStaff(score, max) {
+  const p = score/max;
+  if(p>=0.8) return '高い';
+  if(p>=0.6) return '標準';
+  return '要確認';
+}
+
+function verdict(total, max) {
+  const p = total/max;
+  if(p>=0.85) return '◎ とても高い';
+  if(p>=0.70) return '○ 高い';
+  if(p>=0.55) return '△ 標準的';
+  return '▲ 要確認';
+}
+
+function setProgress(pct) { document.getElementById('progressBar').style.width = pct+'%'; }
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+}
+
+function startAssessment() {
+  const name = document.getElementById('inputName').value.trim();
+  const type = document.getElementById('inputType').value;
+  if(!name) { alert('お名前を入力してください。'); return; }
+  if(!type) { alert('応募区分を選択してください。'); return; }
+  st.name=name; st.type=type;
+  st.date = document.getElementById('inputDate').value || new Date().toLocaleDateString('ja-JP');
+  st.currentQ=0; st.answers={};
+  // Update question count display
+  document.getElementById('qCount').textContent = '1 / '+QUESTIONS.length;
+  showScreen('question');
+  renderQ();
+}
+
+function renderQ() {
+  const q = QUESTIONS[st.currentQ];
+  if(q.lie) {
+    document.getElementById('qTag').textContent = '　';
+  } else {
+    const ax = AXES.find(a=>a.id===q.axis);
+    document.getElementById('qTag').textContent = ax.label + '　' + ax.sub;
+  }
+  document.getElementById('qCount').textContent = (st.currentQ+1) + ' / ' + QUESTIONS.length;
+  // 応募区分に応じて質問文を切り替え（高校生以外は社会人版）
+  const isHighSchool = st.type === '高校生（新卒）';
+  document.getElementById('qText').textContent = (isHighSchool || !q.textA) ? q.text : q.textA;
+
+  const sel = st.answers[st.currentQ];
+  const list = document.getElementById('optsList');
+  list.innerHTML = '';
+  SCALE.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn' + (sel===opt.value?' selected':'');
+    btn.innerHTML = `<span class="opt-num">${opt.value}</span>${opt.label}`;
+    btn.onclick = () => selectAnswer(opt.value);
+    list.appendChild(btn);
+  });
+  document.getElementById('nextBtn').disabled = sel===undefined;
+  setProgress(st.currentQ/QUESTIONS.length*100);
+}
+
+function selectAnswer(v) {
+  st.answers[st.currentQ]=v;
+  renderQ();
+}
+
+function nextQ() {
+  if(st.answers[st.currentQ]===undefined) return;
+  if(st.currentQ < QUESTIONS.length-1) { st.currentQ++; renderQ(); }
+  else showResults();
+}
+
+function prevQ() {
+  if(st.currentQ>0) { st.currentQ--; renderQ(); }
+  else showScreen('intro');
+}
+
+// ===== 8軸 スタッフデータ（注意ポイントはスコア連動）=====
+const STAFF_DATA = {
+  PU: {
+    interview: [
+      '「なぜ仕事をしたいと思うのか、自分の言葉で教えてください」',
+      '「やりがいを感じた経験を1つ教えてください」',
+      '「給料以外で、仕事に求めることは何ですか？」',
+    ],
+    approach: '目的意識の高さは長期定着に直結します。入社後は「この仕事があなたの〇〇につながる」と意味を言語化してあげると、モチベーションが持続しやすくなります。',
+    watch: {
+      hi: 'この強みを活かして、仕事の意義を自ら語れる場（朝礼・発表など）を積極的に設けましょう。高い目的意識が周囲への良い影響にもつながります。',
+      mid: '目的意識はある程度ありますが、まだ言語化が浅い可能性があります。「この仕事のどこに魅力を感じるか」を引き出す対話を入社後も継続しましょう。',
+      lo: '仕事への動機が「とりあえず」止まりの可能性があります。表面的な志望理由で終わらないよう掘り下げた質問を。入社後は意味を丁寧に伝え続けるサポートが必要です。',
+    },
+  },
+  CO: {
+    interview: [
+      '「誰かのために動いて、喜んでもらえた経験を教えてください」',
+      '「チームや仲間のために、自分を後回しにした場面はありますか？」',
+      '「お客様や地域への貢献について、どう考えていますか？」',
+    ],
+    approach: '貢献意識が高い人材は、お客様対応・チームサポートで自然に力を発揮します。「誰かのために」という場面を意識的につくると、さらに活きます。',
+    watch: {
+      hi: '貢献意識を職場全体に波及させる役割を期待できます。「お客様や仲間のために動いた」エピソードを積極的に称える文化をつくりましょう。',
+      mid: '貢献する気持ちはありますが、場面によって発揮されないことも。「誰のために、何のために」を意識させる声かけを続けることで伸びやすくなります。',
+      lo: '自己中心的な行動パターンがある可能性があります。面接でのエピソードの主語が「自分」ばかりでないか確認を。入社後は「ありがとう」が生まれる仕事を早めに体験させましょう。',
+    },
+  },
+  EM: {
+    interview: [
+      '「面倒でも続けてきたことを教えてください」',
+      '「約束を守るために、具体的にどんな工夫をしていますか？」',
+      '「誰も見ていないときでも手を抜かなかった経験は？」',
+    ],
+    approach: '誠実さは信頼関係の基盤です。入社後は「小さな約束を守る」文化を体験させることで、この特性がさらに伸びます。毎日の積み重ねを認める声かけが効果的です。',
+    watch: {
+      hi: '誠実さ・継続力が際立っています。「任せて大丈夫な人」として周囲からの信頼が高まりやすいタイプです。少し難しい仕事を任せることで、さらに成長が加速します。',
+      mid: '誠実さは標準的にあります。「締め切りを守る」「確認してから提出する」という基本習慣をしっかり身につけさせることで安定した戦力になります。',
+      lo: '継続力や約束遵守に課題がある可能性があります。過去の遅刻・欠席・提出物の実績を間接的に確認することも一考です。試用期間は細かく進捗確認を。',
+    },
+  },
+  RS: {
+    interview: [
+      '「失敗したとき、どうやって立て直しましたか？」',
+      '「つらかった時期に、自分をどう保ちましたか？」',
+      '「自分の強みだと思うことを教えてください」',
+    ],
+    approach: '回復力の高い人材は、壁にぶつかっても職場を離れにくい傾向があります。入社後はあえて少し難しい仕事を任せて、乗り越える経験を積ませると成長が加速します。',
+    watch: {
+      hi: '逆境に強く、失敗を糧にできるタイプです。チャレンジングな仕事を任せても安心できます。本人の「乗り越えた経験」を面接で引き出して、自己理解を深める質問を。',
+      mid: '回復力は平均的です。落ち込みやすい場面では早めの声かけが効果的です。「失敗しても大丈夫」という心理的安全性を職場で意識的につくりましょう。',
+      lo: '精神的なサポートが必要な可能性があります。入社後の早期フォロー体制（定期的な1on1など）を検討しましょう。孤立させないことが最重要です。',
+    },
+  },
+  SE: {
+    interview: [
+      '「任された仕事を最後までやり遂げた経験を教えてください」',
+      '「ミスを防ぐために、どんな工夫をしていますか？」',
+      '「気分が乗らないときでも、どうやってやるべきことをこなしましたか？」',
+    ],
+    approach: '責任感は業務品質に直結します。最初は「確認する習慣」を一緒につくるサポートが有効です。「報・連・相」の文化を早期に伝えることが定着のカギになります。',
+    watch: {
+      hi: '責任感が強く、業務品質への信頼が高い人材です。「任せる→認める」サイクルを意識的につくることで、さらにモチベーションが高まります。',
+      mid: '責任感は標準的にあります。「最後まで仕上げる」「確認してから出す」という習慣を入社初期に丁寧に教えることで、着実に成長します。',
+      lo: '「途中で投げ出す」「確認が甘い」リスクがあります。試用期間中は細かく進捗を確認し、やり遂げる成功体験を小さなことから積み重ねさせましょう。',
+    },
+  },
+  CM: {
+    interview: [
+      '「初対面の人と話すとき、どんなことを意識していますか？」',
+      '「自分の考えを相手に伝えるのが難しかった場面と、どう対応しましたか？」',
+      '「人と話すことは好きですか？得意なシーン・苦手なシーンを教えてください」',
+    ],
+    approach: '接客・営業場面では特に重要な特性です。スコアが高くても「聞く力」があるかは別途確認を。「話す」だけでなく「聴く」コミュニケーション力を育てることが大切です。',
+    watch: {
+      hi: '人との関わりを自然に楽しめるタイプです。接客・案内・電話対応など対人業務で強みを発揮しやすいです。「聴く力」も合わせて観察しましょう。',
+      mid: 'コミュニケーション力は標準的です。苦手な場面（初対面・クレーム対応など）を面接で確認し、入社後はロールプレイで実践力を伸ばしましょう。',
+      lo: 'お客様対応に慣れるまで時間がかかる可能性があります。いきなり接客より、まず社内コミュニケーションから慣らし、段階的に対外対応へ広げる育成計画を。',
+    },
+  },
+  TW: {
+    interview: [
+      '「チームで取り組んだことで、あなたの役割は何でしたか？」',
+      '「意見が合わない人と、どう向き合いましたか？」',
+      '「誰かをさりげなくサポートした経験を教えてください」',
+    ],
+    approach: '協調性の高い人材は、職場の雰囲気づくりに貢献します。チームへの帰属意識を早期に育てることが大切です。歓迎会や日常的な声かけが効果的です。',
+    watch: {
+      hi: 'チームの潤滑油になれる存在です。周囲への気配りが自然にできるため、職場の雰囲気づくりに貢献してくれます。その気配りを積極的に認め、称えましょう。',
+      mid: '協調性は標準的です。チームのルール・情報共有の習慣を早期に伝え、職場の一員としての意識を育てましょう。同期や先輩との関係構築を意識的にサポートして。',
+      lo: '単独行動を好む傾向があります。チームルールや情報共有の習慣が身につくまで、意識的に巻き込む機会をつくりましょう。孤立させないことが定着率を左右します。',
+    },
+  },
+  GR: {
+    interview: [
+      '「自分から学んだり、調べたりした経験を教えてください」',
+      '「うまくいかなかったとき、次にどう活かしましたか？」',
+      '「3年後、どんな自分になっていたいですか？」',
+    ],
+    approach: '成長意欲の高い人材は、適切な刺激（新しい仕事・資格取得支援・フィードバック）を与えることで急速に伸びます。「成長できる環境」を具体的に伝えることが採用の決め手にもなります。',
+    watch: {
+      hi: '学習意欲・向上心が非常に高いです。資格取得支援・社内勉強会・OJTなど「成長の機会」を具体的に提示することで、入社意欲もさらに高まります。',
+      mid: '成長意欲は平均的にあります。「この仕事を通じてどう成長できるか」を入社後も定期的に言語化して伝えることで、継続的なモチベーション維持につながります。',
+      lo: '現状維持志向が強い可能性があります。変化の多い業務より、ルーティンが安定した職務への配置が向いているかもしれません。小さな成功体験を積み重ねて自信をつけさせましょう。',
+    },
+  },
+};
+
+function showResults() {
+  showScreen('result');
+  setProgress(100);
+  document.getElementById('rName').textContent = st.name + '　様　（' + st.type + '）';
+  document.getElementById('rMeta').textContent = '受検日：' + st.date;
+
+  const scores = {};
+  AXES.forEach(ax => { scores[ax.id] = axisScore(ax.id); });
+  const maxTotal = AXES.reduce((a,ax)=>a+ax.max,0);
+  const total = Object.values(scores).reduce((a,b)=>a+b,0);
+  const pct = Math.round(total/maxTotal*100);
+
+  document.getElementById('overallNum').innerHTML = total + '<span class="overall-max">/' + maxTotal + '</span>';
+  document.getElementById('overallPct').textContent = '8軸合計スコア';
+
+  renderGrid('gridValues', scores, 'values');
+  renderGrid('gridBehavior', scores, 'behavior');
+  renderApplicantComments(scores);
+  renderStaffPanel(scores);
+  setTimeout(()=>drawRadar(scores), 120);
+}
+
+function renderGrid(gridId, scores, cat) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = '';
+  AXES.filter(ax=>ax.cat===cat).forEach(ax=>{
+    const score = scores[ax.id];
+    const pct = Math.round(score/ax.max*100);
+    const lv = levelTag(score, ax.max);
+    const card = document.createElement('div');
+    card.className = 'axis-card';
+    card.setAttribute('data-icon', ax.icon);
+    card.innerHTML = `
+      <div class="ax-name">${ax.id}</div>
+      <div class="ax-label">${ax.label}<br><small style="font-size:10px;font-weight:400;color:var(--text-light)">${ax.sub}</small></div>
+      <div class="ax-bar-wrap"><div class="ax-bar" style="width:0%" data-pct="${pct}"></div></div>
+      <div class="ax-score-row">
+        <div><span class="ax-score">${score}</span><span class="ax-max"> / ${ax.max}</span></div>
+        <span class="ax-lv ${lv.cls}">${lv.label}</span>
+      </div>
+    `;
+    grid.appendChild(card);
+    setTimeout(()=>{ card.querySelector('.ax-bar').style.width=pct+'%'; }, 160);
+  });
+}
+
+// ===== 応募者向けコメント =====
+function renderApplicantComments(scores) {
+  const msgs = {
+    PU: { hi:'「なぜ働くのか」を自分の言葉で持っています。目的意識が明確で、やりがいを大切にできるタイプです。',
+          lo:'仕事の意味や目標をこれから一緒に見つけていける、伸びしろのあるタイプです。' },
+    CO: { hi:'誰かの役に立つことを喜びに変えられる、思いやりのあるタイプです。',
+          lo:'周囲との関わりの中で、貢献する喜びをこれから育てていけるタイプです。' },
+    EM: { hi:'誠実さと継続力が光ります。小さなことを丁寧にやり遂げる姿勢が信頼を生みます。',
+          lo:'コツコツ続ける力はこれから磨けます。自分のペースで積み重ねていきましょう。' },
+    RS: { hi:'困難な場面でも前を向ける、回復力とポジティブさを持っています。',
+          lo:'失敗から学ぶ力はこれから育てられます。焦らず自分のペースで進みましょう。' },
+    SE: { hi:'責任感が強く、任されたことを最後までやり遂げる力があります。',
+          lo:'責任感は経験とともに育つものです。一歩一歩、着実に積み上げていきましょう。' },
+    CM: { hi:'人と関わることが自然にできる、コミュニケーション力の高いタイプです。',
+          lo:'自分のペースで人と関わる力を育てていけます。焦らず自分らしいスタイルを見つけましょう。' },
+    TW: { hi:'チームの中で自然と周りに気を配れる、協調性の高いタイプです。',
+          lo:'チームでの経験を重ねることで、協調力はどんどん伸びていきます。' },
+    GR: { hi:'学ぶことへの意欲が高く、自ら成長のチャンスをつかめるタイプです。',
+          lo:'成長のペースは人それぞれです。自分に合ったやり方で少しずつ前進していきましょう。' },
+  };
+
+  const sorted = [...AXES].sort((a,b)=>(scores[b.id]/b.max)-(scores[a.id]/a.max));
+  const comments = [
+    { type:'strength', ax:sorted[0], text:msgs[sorted[0].id]?.hi||'' },
+    { type:'strength', ax:sorted[1], text:msgs[sorted[1].id]?.hi||'' },
+    { type:'grow',     ax:sorted[sorted.length-1], text:msgs[sorted[sorted.length-1].id]?.lo||'' },
+  ];
+
+  const cl = document.getElementById('commentsList');
+  cl.innerHTML='';
+  comments.forEach(c=>{
+    const div=document.createElement('div');
+    div.className='comment-block';
+    div.innerHTML=`
+      <h4>${c.type==='strength' ? '💡 あなたの強み：'+c.ax.label : '🌱 これからの伸びしろ：'+c.ax.label}</h4>
+      <p>${c.text}</p>
+    `;
+    cl.appendChild(div);
+  });
+}
+
+// ===== スタッフパネル（8軸すべて・注意ポイントはスコア連動）=====
+function renderStaffPanel(scores) {
+  const panel = document.getElementById('staffPanel');
+  if(!panel) return;
+  panel.innerHTML = '';
+
+  // 総合スコア・判定をパネル上部に表示
+  const maxTotal = AXES.reduce((a,ax)=>a+ax.max,0);
+  const total = Object.values(scores).reduce((a,b)=>a+b,0);
+  const pct = Math.round(total/maxTotal*100);
+
+  let verdictMark, verdictLabel, verdictColor, verdictBg;
+  if(pct >= 80) {
+    verdictMark='◎'; verdictLabel='高い';
+    verdictColor='#1a5c2a'; verdictBg='#d4edda';
+  } else if(pct >= 60) {
+    verdictMark='○'; verdictLabel='標準';
+    verdictColor='#7a5a00'; verdictBg='#fff3cd';
+  } else {
+    verdictMark='△'; verdictLabel='要確認';
+    verdictColor='#8a2020'; verdictBg='#fde8e8';
+  }
+
+  const summary = document.createElement('div');
+  summary.className = 'staff-summary-band';
+  summary.innerHTML = `
+    <div class="staff-summary-inner">
+      <div class="staff-summary-block">
+        <div class="staff-summary-lbl">総合スコア</div>
+        <div class="staff-summary-score">${total}<span class="staff-summary-max">/${maxTotal}</span></div>
+        <div class="staff-summary-pct">${pct}%</div>
+      </div>
+      <div class="staff-summary-divider"></div>
+      <div class="staff-summary-block">
+        <div class="staff-summary-lbl">総合判定</div>
+        <div class="staff-verdict" style="background:${verdictBg};color:${verdictColor}">
+          ${verdictMark} ${verdictLabel}
+        </div>
+      </div>
+      <div class="staff-summary-divider"></div>
+      <div class="staff-summary-block staff-summary-scale">
+        <div class="staff-scale-row" style="color:#1a5c2a">◎ 高い　　80%以上</div>
+        <div class="staff-scale-row" style="color:#7a5a00">○ 標準　　60〜79%</div>
+        <div class="staff-scale-row" style="color:#8a2020">△ 要確認　60%未満</div>
+      </div>
+    </div>
+  `;
+  panel.appendChild(summary);
+
+  // ===== 回答の信頼性（ライ・スケール判定）=====
+  const rel = reliabilityCheck();
+  const ls = lieScore();
+  const relBlock = document.createElement('div');
+  relBlock.className = 'staff-reliability';
+  relBlock.innerHTML = `
+    <div class="staff-rel-header">
+      <span class="staff-rel-title">🛡️ 回答の信頼性チェック</span>
+      <span class="staff-rel-badge" style="background:${rel.bg};color:${rel.color}">${rel.level}（${ls.score}/${ls.max}）</span>
+    </div>
+    <p class="staff-rel-note">${rel.note}</p>
+  `;
+  panel.appendChild(relBlock);
+
+  // ===== 相対評価（軸間の強み・弱みランキング）=====
+  const avg = total / AXES.length; // 1軸あたり平均点
+  const sortedAxes = [...AXES].sort((a,b)=>scores[b.id]-scores[a.id]);
+  const relativeBlock = document.createElement('div');
+  relativeBlock.className = 'staff-relative';
+  relativeBlock.innerHTML = `
+    <div class="staff-section-label" style="padding:0 20px;margin-top:0;">📊 この人の中での相対的な強み・弱み</div>
+    <div style="padding:4px 20px 16px;">
+      <p class="staff-text" style="margin-bottom:12px;">8軸の平均は <strong>${avg.toFixed(1)}点/25点</strong>。平均と比べて、この応募者が特に高い／低い軸は次の通りです。</p>
+      <div class="staff-rel-rank">
+        ${sortedAxes.map((ax,i)=>{
+          const sc = scores[ax.id];
+          const diff = sc - avg;
+          const diffStr = diff>=0 ? '+'+diff.toFixed(1) : diff.toFixed(1);
+          const barW = Math.round(sc/25*100);
+          const isTop = i<2;
+          const isBot = i>=AXES.length-2;
+          const tagColor = isTop?'#1a5c2a':isBot?'#8a2020':'#666';
+          const tag = isTop?'強み':isBot?'弱み':'';
+          return `
+            <div class="staff-rel-item">
+              <span class="staff-rel-rank-num">${i+1}</span>
+              <span class="staff-rel-axis">${ax.icon} ${ax.label}</span>
+              <div class="staff-rel-bar-wrap"><div class="staff-rel-bar" style="width:${barW}%;background:${ax.id==='PU'?'#b8903a':tagColor==='#666'?'#bbb':tagColor}"></div></div>
+              <span class="staff-rel-score">${sc}/25</span>
+              <span class="staff-rel-diff" style="color:${diff>=0?'#1a5c2a':'#8a2020'}">${diffStr}</span>
+              ${tag?`<span class="staff-rel-tag" style="color:${tagColor}">${tag}</span>`:'<span class="staff-rel-tag"></span>'}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+  panel.appendChild(relativeBlock);
+
+  // ===== 8軸の詳細ブロック =====
+  AXES.forEach(ax => {
+    const score = scores[ax.id];
+    const pct = Math.round(score/ax.max*100);
+    const lvLabel = levelTagStaff(score, ax.max);
+    const data = STAFF_DATA[ax.id];
+    const lvColor = pct>=80?'#2d7a2d':pct>=60?'#a07000':'#b03030';
+    const lvBg   = pct>=80?'#e8f4e8':pct>=60?'#fff7e0':'#fde8e8';
+
+    // スコアに応じて注意ポイントを切り替え
+    const watchText = pct>=80 ? data.watch.hi : pct>=60 ? data.watch.mid : data.watch.lo;
+    const watchIcon = pct>=80 ? '💡' : pct>=60 ? '🌱' : '⚠️';
+    const watchLabel = pct>=80 ? '強みとしての活かし方' : pct>=60 ? 'さらに伸ばすために' : '注意・観察ポイント';
+
+    const block = document.createElement('div');
+    block.className = 'staff-axis-block';
+    block.innerHTML = `
+      <div class="staff-axis-header">
+        <span class="staff-axis-icon">${ax.icon}</span>
+        <span class="staff-axis-name">${ax.label}</span>
+        <span class="staff-axis-sub">${ax.sub}</span>
+        <span class="staff-lv-badge" style="background:${lvBg};color:${lvColor}">${lvLabel}　${score}/${ax.max}（${pct}%）</span>
+      </div>
+      <div class="staff-axis-body">
+        <div class="staff-section-label">💬 面接で確認すべき質問</div>
+        <ul class="staff-q-list">
+          ${data.interview.map(q=>`<li>${q}</li>`).join('')}
+        </ul>
+        <div class="staff-section-label">🤝 入社後の関わり方・育て方</div>
+        <p class="staff-text">${data.approach}</p>
+        <div class="staff-section-label">${watchIcon} ${watchLabel}</div>
+        <p class="staff-text">${watchText}</p>
+      </div>
+    `;
+    panel.appendChild(block);
+  });
+}
+
+function drawRadar(scores) {
+  const ctx = document.getElementById('radarChart').getContext('2d');
+  if(window._rc) window._rc.destroy();
+  window._rc = new Chart(ctx, {
+    type:'radar',
+    data:{
+      labels: AXES.map(a=>a.label),
+      datasets:[{
+        label: st.name,
+        data: AXES.map(a=>scores[a.id]),
+        backgroundColor:'rgba(184,144,58,0.15)',
+        borderColor:'rgba(184,144,58,0.85)',
+        borderWidth:2,
+        pointBackgroundColor:'#b8903a',
+        pointRadius:4,
+      }]
+    },
+    options:{
+      responsive:true,
+      scales:{r:{
+        beginAtZero:true, max:25,
+        ticks:{stepSize:5,font:{size:9},color:'#aaa',backdropColor:'transparent'},
+        pointLabels:{font:{size:11,family:"'Noto Sans JP'"},color:'#1a2744'},
+        grid:{color:'rgba(0,0,0,0.07)'},
+        angleLines:{color:'rgba(0,0,0,0.07)'},
+      }},
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          callbacks:{
+            label: function(context){ return context.parsed.r + ' / 25点'; }
+          }
+        }
+      }
+    }
+  });
+}
+
+// パスワード（変更する場合はここを書き換えてください）
+const STAFF_PASSWORD = '4641';
+
+function toggleStaffPanel() {
+  const gate = document.getElementById('staffPwGate');
+  const body = document.getElementById('staffPanelBody');
+  const btn = document.querySelector('.staff-toggle-btn');
+
+  // すでに認証済みの場合はそのまま開閉
+  if(body.style.display === 'block') {
+    body.style.display = 'none';
+    gate.style.display = 'none';
+    btn.textContent = '▼ 開く';
+    return;
+  }
+
+  // パスワードゲートを表示
+  gate.style.display = 'block';
+  btn.textContent = '▲ 閉じる';
+  setTimeout(() => {
+    const input = document.getElementById('staffPwInput');
+    if(input) input.focus();
+  }, 100);
+}
+
+function checkPassword() {
+  const input = document.getElementById('staffPwInput');
+  const error = document.getElementById('staffPwError');
+  const gate  = document.getElementById('staffPwGate');
+  const body  = document.getElementById('staffPanelBody');
+
+  if(input.value === STAFF_PASSWORD) {
+    gate.style.display = 'none';
+    body.style.display = 'block';
+    input.value = '';
+    error.style.display = 'none';
+  } else {
+    error.style.display = 'block';
+    input.value = '';
+    input.focus();
+  }
+}
+
+function printApplicant() {
+  document.getElementById('printStaffWrap').style.display = 'none';
+  window.print();
+}
+
+function printStaff() {
+  // Copy staff panel content to print-only area
+  const src = document.getElementById('staffPanel').innerHTML;
+  document.getElementById('staffPanelPrint').innerHTML = src;
+  document.getElementById('printStaffWrap').style.display = 'block';
+  // Temporarily hide applicant result for print
+  document.querySelectorAll('.result-hero, .applicant-card-wrap, .sec-wrap, .overall-band').forEach(el=>el.style.display='none');
+  window.print();
+  // Restore
+  document.querySelectorAll('.result-hero, .applicant-card-wrap, .sec-wrap, .overall-band').forEach(el=>el.style.display='');
+  document.getElementById('printStaffWrap').style.display = 'none';
+}
+
+// ===== Googleフォーム送信 =====
+const FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSeRbjUghva4GSP9B1R6WrGJMlATGFjJ-8I4sHaKjVCLatxAfg/formResponse';
+const ENTRY = {
+  name:     'entry.1738391905',
+  type:     'entry.250042226',
+  date:     'entry.1100223208',
+  total:    'entry.179815199',
+  PU:       'entry.1990546576',
+  CO:       'entry.1065551713',
+  EM:       'entry.595606540',
+  RS:       'entry.10199234',
+  SE:       'entry.13121330',
+  CM:       'entry.1995263726',
+  TW:       'entry.1810215447',
+  GR:       'entry.1432442000',
+  strength1:'entry.1908455846',
+  strength2:'entry.1763829649',
+  grow:     'entry.1807666024',
+};
+
+function submitToForm() {
+  const btn = document.getElementById('submitBtn');
+  const msg = document.getElementById('submitMsg');
+
+  // スコアを収集
+  const scores = {};
+  AXES.forEach(ax => { scores[ax.id] = axisScore(ax.id); });
+  const maxTotal = AXES.reduce((a,ax)=>a+ax.max,0);
+  const total = Object.values(scores).reduce((a,b)=>a+b,0);
+
+  // コメントを収集（応募者向けテキスト）
+  const sorted = [...AXES].sort((a,b)=>(scores[b.id]/b.max)-(scores[a.id]/a.max));
+  const s1 = sorted[0].label + '（' + scores[sorted[0].id] + '/' + sorted[0].max + '）';
+  const s2 = sorted[1].label + '（' + scores[sorted[1].id] + '/' + sorted[1].max + '）';
+  const g1 = sorted[sorted.length-1].label + '（' + scores[sorted[sorted.length-1].id] + '/' + sorted[sorted.length-1].max + '）';
+
+  // URLパラメータ組み立て
+  const params = new URLSearchParams({
+    [ENTRY.name]:      st.name,
+    [ENTRY.type]:      st.type,
+    [ENTRY.date]:      st.date,
+    [ENTRY.total]:     total + '/' + maxTotal,
+    [ENTRY.PU]:        scores.PU,
+    [ENTRY.CO]:        scores.CO,
+    [ENTRY.EM]:        scores.EM,
+    [ENTRY.RS]:        scores.RS,
+    [ENTRY.SE]:        scores.SE,
+    [ENTRY.CM]:        scores.CM,
+    [ENTRY.TW]:        scores.TW,
+    [ENTRY.GR]:        scores.GR,
+    [ENTRY.strength1]: s1,
+    [ENTRY.strength2]: s2,
+    [ENTRY.grow]:      g1,
+  });
+
+  // iframeで送信（ページ遷移なし）
+  const iframe = document.createElement('iframe');
+  iframe.style.display = 'none';
+  iframe.name = 'hidden_iframe';
+  document.body.appendChild(iframe);
+
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = FORM_BASE;
+  form.target = 'hidden_iframe';
+
+  params.forEach((value, key) => {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = key;
+    input.value = value;
+    form.appendChild(input);
+  });
+
+  document.body.appendChild(form);
+  form.submit();
+
+  // ボタンを無効化して完了メッセージ表示
+  btn.disabled = true;
+  btn.textContent = '✅ 送信済み';
+  msg.style.display = 'block';
+
+  // 後片付け
+  setTimeout(() => {
+    document.body.removeChild(form);
+    document.body.removeChild(iframe);
+  }, 3000);
+}
+
+// ===== 結果をテキストでコピー =====
+function copyResult() {
+  const scores = {};
+  AXES.forEach(ax => { scores[ax.id] = axisScore(ax.id); });
+  const maxTotal = AXES.reduce((a,ax)=>a+ax.max,0);
+  const total = Object.values(scores).reduce((a,b)=>a+b,0);
+  const pct = Math.round(total/maxTotal*100);
+  const rel = reliabilityCheck();
+  const ls = lieScore();
+
+  let txt = '';
+  txt += '【守山ダイハツ販売　自己理解シート　結果】\n';
+  txt += '━━━━━━━━━━━━━━━━━━\n';
+  txt += '氏名：' + st.name + '　様（' + st.type + '）\n';
+  txt += '受検日：' + st.date + '\n';
+  txt += '━━━━━━━━━━━━━━━━━━\n';
+  txt += '総合スコア：' + total + '/' + maxTotal + '（' + pct + '%）\n';
+  const v = pct>=80?'◎ 高い':pct>=60?'○ 標準':'△ 要確認';
+  txt += '総合判定：' + v + '\n';
+  txt += '回答の信頼性：' + rel.level + '（ライ・スケール ' + ls.score + '/' + ls.max + '）\n';
+  txt += '━━━━━━━━━━━━━━━━━━\n';
+  txt += '【8軸スコア】\n';
+  AXES.forEach(ax=>{
+    const s = scores[ax.id];
+    const p = Math.round(s/ax.max*100);
+    const lv = p>=80?'高い':p>=60?'標準':'要確認';
+    txt += '・' + ax.label + '（' + ax.sub + '）：' + s + '/' + ax.max + '　' + lv + '\n';
+  });
+  txt += '━━━━━━━━━━━━━━━━━━\n';
+  txt += '※本結果は採用判断の参考資料です。';
+
+  // クリップボードにコピー
+  const msg = document.getElementById('copyMsg');
+  if(navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(()=>{
+      msg.style.display = 'block';
+      setTimeout(()=>{ msg.style.display='none'; }, 4000);
+    }).catch(()=>{ fallbackCopy(txt, msg); });
+  } else {
+    fallbackCopy(txt, msg);
+  }
+}
+
+function fallbackCopy(txt, msg) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    msg.style.display = 'block';
+    setTimeout(()=>{ msg.style.display='none'; }, 4000);
+  } catch(e) {
+    alert('コピーに失敗しました。お使いの環境では手動でスクリーンショットを保存してください。');
+  }
+  document.body.removeChild(ta);
+}
+
+function resetAll() {
+  st={name:'',type:'',date:'',currentQ:0,answers:{}};
+  document.getElementById('inputName').value='';
+  document.getElementById('inputType').value='';
+  setProgress(0);
+  showScreen('intro');
+}
+
+document.getElementById('inputDate').valueAsDate = new Date();
+</script>
+</body>
+</html>
