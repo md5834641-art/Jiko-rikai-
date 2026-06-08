@@ -31,12 +31,39 @@ body {
   line-height: 1.7;
 }
 
+/* 通常時は印刷専用領域・印刷専用要素を隠す */
+#printArea { display: none; }
+.print-only { display: none; }
+
 @media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  body { background: white !important; font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #app { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+
+  /* 画面専用要素を隠す */
   .no-print { display: none !important; }
+  /* 印刷専用要素を表示 */
   .print-only { display: block !important; }
-  body { background: white; font-size: 11pt; }
-  #app { max-width: 100%; padding: 0; }
-  .result-card { break-inside: avoid; }
+
+  /* 色付き背景を反映 */
+  .result-hero, .overall-band, .type-hero, .staff-summary-band,
+  .cat-badge, .staff-panel-header, .print-head, .staff-lv-badge,
+  .qa-num, .qa-tag, .staff-verdict, .print-staff-title, .print-staff-name {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* 要素が途中で切れないように */
+  .result-card, .axis-card, .comment-block, .overall-band, .radar-wrap,
+  .staff-axis-block, .staff-reliability, .staff-relative, .staff-summary-band,
+  .hint-card, .sec-wrap, .staff-qa-item, .staff-qa-block {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .section-title { break-after: avoid !important; page-break-after: avoid !important; }
+  .axis-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .radar-wrap canvas { max-width: 300px !important; max-height: 300px !important; }
+  textarea { display: none !important; }
 }
 
 /* Staff panel */
@@ -98,6 +125,11 @@ body {
   font-family: 'Shippori Mincho', serif;
   font-size: 16px; font-weight: 700; color: var(--navy);
   border-bottom: 2px solid var(--navy); padding-bottom: 8px; margin-bottom: 20px;
+}
+.print-staff-name {
+  font-size: 13px; font-weight: 700; color: var(--text);
+  margin-bottom: 16px; padding: 8px 12px;
+  background: var(--gold-pale); border-left: 3px solid var(--gold);
 }
 
 #app { max-width: 760px; margin: 0 auto; padding: 0 16px 80px; }
@@ -467,6 +499,22 @@ canvas#radarChart { max-width: 320px; max-height: 320px; }
   .staff-rel-item { grid-template-columns: 20px 1fr auto auto; }
   .staff-rel-bar-wrap { display: none; }
 }
+
+/* Staff QA list */
+.staff-qa-block { background: white; border-top: 1px solid var(--border); }
+.staff-qa-note { font-size: 11.5px; color: var(--text-mid); padding: 8px 20px 4px; line-height: 1.7; }
+.staff-qa-list { padding: 8px 20px 16px; display: flex; flex-direction: column; }
+.staff-qa-item { padding: 12px 0; border-bottom: 1px solid #eee; }
+.staff-qa-item:last-child { border-bottom: none; }
+.qa-q-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap; }
+.qa-num { font-size: 11px; font-weight: 700; color: white; background: var(--navy); padding: 2px 8px; border-radius: 2px; }
+.qa-axis { font-size: 11px; font-weight: 700; color: var(--gold); }
+.qa-tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 2px; }
+.qa-tag-rev { background: #e0e8f5; color: #2c4a8a; }
+.qa-tag-lie { background: #fde8e8; color: #8a2020; }
+.qa-q-text { font-size: 12.5px; color: var(--text); line-height: 1.7; margin-bottom: 5px; }
+.qa-answer { font-size: 12px; color: var(--text-mid); }
+
 .staff-pw-gate {
   background: var(--gold-pale);
   border-top: 1px solid var(--border);
@@ -676,6 +724,7 @@ canvas#radarChart { max-width: 320px; max-height: 320px; }
     <!-- スタッフレポート印刷専用（通常は非表示） -->
     <div class="print-staff-wrap print-only" id="printStaffWrap" style="display:none;">
       <div class="print-staff-title">スタッフ専用レポート　／　守山ダイハツ販売株式会社</div>
+      <div class="print-staff-name" id="printStaffName"></div>
       <div id="staffPanelPrint"></div>
     </div>
 
@@ -695,6 +744,9 @@ canvas#radarChart { max-width: 320px; max-height: 320px; }
   </div>
 
 </div>
+
+<!-- 印刷専用領域：印刷ボタンを押すと、ここに印刷内容だけが入る -->
+<div id="printArea"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script>
@@ -1229,6 +1281,47 @@ function renderStaffPanel(scores) {
     `;
     panel.appendChild(block);
   });
+
+  // ===== 全43問の回答一覧 =====
+  const qaBlock = document.createElement('div');
+  qaBlock.className = 'staff-qa-block';
+  const scaleLabels = {1:'全くそう思わない',2:'あまりそう思わない',3:'どちらともいえない',4:'ややそう思う',5:'とてもそう思う'};
+  const isHS = st.type === '高校生（新卒）';
+
+  let qaHtml = '<div class="staff-section-label" style="padding:16px 20px 0;">📝 全回答一覧（' + QUESTIONS.length + '問）</div>';
+  qaHtml += '<div class="staff-qa-note">回答の細かいニュアンスを確認できます。逆転項目は採点時に点数が反転します。</div>';
+  qaHtml += '<div class="staff-qa-list">';
+
+  QUESTIONS.forEach((q, i) => {
+    const ans = st.answers[i] || 0;
+    const qText = (isHS || !q.textA) ? q.text : q.textA;
+    let tag = '';
+    if(q.lie) tag = '<span class="qa-tag qa-tag-lie">虚偽チェック</span>';
+    else if(q.rev) tag = '<span class="qa-tag qa-tag-rev">逆転</span>';
+
+    // 軸名
+    let axisName = '';
+    if(q.lie) axisName = 'ライ・スケール';
+    else { const ax = AXES.find(a=>a.id===q.axis); axisName = ax ? ax.label : ''; }
+
+    // 回答の色（逆転項目とライスケールは注意色の判定が異なる）
+    let ansColor = '#1a2744';
+
+    qaHtml += `
+      <div class="staff-qa-item">
+        <div class="qa-q-head">
+          <span class="qa-num">Q${i+1}</span>
+          <span class="qa-axis">${axisName}</span>
+          ${tag}
+        </div>
+        <div class="qa-q-text">${qText}</div>
+        <div class="qa-answer">回答：<strong style="color:${ansColor}">${ans}　${scaleLabels[ans]||'未回答'}</strong></div>
+      </div>
+    `;
+  });
+  qaHtml += '</div>';
+  qaBlock.innerHTML = qaHtml;
+  panel.appendChild(qaBlock);
 }
 
 function drawRadar(scores) {
@@ -1305,6 +1398,7 @@ function checkPassword() {
     body.style.display = 'block';
     input.value = '';
     error.style.display = 'none';
+    window._staffAuth = true;  // 認証フラグを立てる
   } else {
     error.style.display = 'block';
     input.value = '';
@@ -1312,22 +1406,107 @@ function checkPassword() {
   }
 }
 
+// 印刷時に一時退避した要素を戻すための保管場所
+window._detached = [];
+
+function detachForPrint(elements) {
+  window._detached = [];
+  elements.forEach(el => {
+    if(el && el.parentNode) {
+      const placeholder = document.createComment('print-placeholder');
+      el.parentNode.replaceChild(placeholder, el);
+      window._detached.push({ el, placeholder });
+    }
+  });
+}
+
+function reattachAfterPrint() {
+  window._detached.forEach(({el, placeholder}) => {
+    if(placeholder.parentNode) {
+      placeholder.parentNode.replaceChild(el, placeholder);
+    }
+  });
+  window._detached = [];
+}
+
 function printApplicant() {
-  document.getElementById('printStaffWrap').style.display = 'none';
-  window.print();
+  // スタッフ関連要素をDOMから一時的に取り除く
+  const toDetach = [
+    document.getElementById('staffPanelWrap'),
+    document.getElementById('printStaffWrap'),
+    document.querySelector('#screen-result .btn-group'),
+    document.getElementById('copyMsg'),
+  ].filter(Boolean);
+  detachForPrint(toDetach);
+
+  setTimeout(() => {
+    window.print();
+    setTimeout(reattachAfterPrint, 100);
+  }, 100);
 }
 
 function printStaff() {
-  // Copy staff panel content to print-only area
-  const src = document.getElementById('staffPanel').innerHTML;
-  document.getElementById('staffPanelPrint').innerHTML = src;
-  document.getElementById('printStaffWrap').style.display = 'block';
-  // Temporarily hide applicant result for print
-  document.querySelectorAll('.result-hero, .applicant-card-wrap, .sec-wrap, .overall-band').forEach(el=>el.style.display='none');
-  window.print();
-  // Restore
-  document.querySelectorAll('.result-hero, .applicant-card-wrap, .sec-wrap, .overall-band').forEach(el=>el.style.display='');
-  document.getElementById('printStaffWrap').style.display = 'none';
+  if(!window._staffAuth) {
+    const pw = prompt('スタッフレポートの印刷にはパスワードが必要です。\nパスワードを入力してください：');
+    if(pw === null) return;
+    if(pw !== STAFF_PASSWORD) { alert('パスワードが違います。'); return; }
+    window._staffAuth = true;
+  }
+  // スタッフレポートをprint-only領域に組み立て
+  const nameLine = st.name + '　様　（' + st.type + '）　受検日：' + st.date;
+  document.getElementById('printStaffName').textContent = nameLine;
+  document.getElementById('staffPanelPrint').innerHTML = document.getElementById('staffPanel').innerHTML;
+
+  // 応募者向け要素・折りたたみスタッフパネルをDOMから取り除く
+  const toDetach = [
+    document.querySelector('#screen-result .result-hero'),
+    document.getElementById('overallBand'),
+    document.getElementById('staffPanelWrap'),
+    document.querySelector('#screen-result .btn-group'),
+    document.getElementById('copyMsg'),
+    ...document.querySelectorAll('#screen-result > .sec-wrap'),
+  ].filter(Boolean);
+  detachForPrint(toDetach);
+
+  // スタッフ印刷領域を表示
+  const printStaffWrap = document.getElementById('printStaffWrap');
+  printStaffWrap.style.display = 'block';
+
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => {
+      printStaffWrap.style.display = 'none';
+      reattachAfterPrint();
+    }, 100);
+  }, 150);
+}
+
+// 印刷領域内のレーダーチャートを再描画
+function redrawRadarInPrint() {
+  const canvas = document.querySelector('#printArea #radarChart');
+  if(!canvas || typeof Chart === 'undefined') return;
+  const scores = {};
+  AXES.forEach(ax => { scores[ax.id] = axisScore(ax.id); });
+  try {
+    new Chart(canvas.getContext('2d'), {
+      type:'radar',
+      data:{
+        labels: AXES.map(a=>a.label),
+        datasets:[{
+          label: st.name,
+          data: AXES.map(a=>scores[a.id]),
+          backgroundColor:'rgba(184,144,58,0.15)',
+          borderColor:'rgba(184,144,58,0.85)',
+          borderWidth:2, pointBackgroundColor:'#b8903a', pointRadius:4,
+        }]
+      },
+      options:{
+        responsive:false, animation:false,
+        scales:{r:{beginAtZero:true,max:25,ticks:{stepSize:5,font:{size:9},color:'#aaa',backdropColor:'transparent'},pointLabels:{font:{size:11},color:'#1a2744'},grid:{color:'rgba(0,0,0,0.07)'},angleLines:{color:'rgba(0,0,0,0.07)'}}},
+        plugins:{legend:{display:false}}
+      }
+    });
+  } catch(e) {}
 }
 
 // ===== Googleフォーム送信 =====
